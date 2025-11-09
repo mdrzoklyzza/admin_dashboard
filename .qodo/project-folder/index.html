@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Voice Spartan Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header>
+    <h1>E-Voice Spartan Dashboard</h1>
+  </header>
+
+  <nav>
+    <a href="#" class="nav-link active" onclick="showSection('dashboard', event)">Dashboard</a>
+    <a href="#" class="nav-link" onclick="showSection('feedback', event)">Feedback</a>
+    <a href="#" class="nav-link" onclick="showSection('settings', event)">Settings</a>
+  </nav>
+
+  <main>
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="section active">
+      <h2>Dashboard Overview</h2>
+      <div class="chart-container">
+        <canvas id="trendChart"></canvas>
+      </div>
+      <div class="chart-container">
+        <canvas id="catChart"></canvas>
+      </div>
+    </section>
+
+    <!-- FEEDBACK -->
+    <section id="feedback" class="section">
+      <h2>Feedback Reports</h2>
+      <label for="categoryFilter">Filter by Category:</label>
+      <select id="categoryFilter" onchange="filterCategory()">
+        <option value="all">All</option>
+        <option value="academic">Academic</option>
+        <option value="facilities">Facilities</option>
+        <option value="services">Services</option>
+      </select>
+
+      <table id="reportTable">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Category</th>
+            <th>Details</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-category="academic">
+            <td>001</td>
+            <td>Academic</td>
+            <td>Late feedback response from instructor</td>
+            <td><span class="badge bg-warning">Pending</span></td>
+            <td>
+              <select>
+                <option>Pending</option>
+                <option>In Progress</option>
+                <option>Resolved</option>
+                <option>Invalid</option>
+              </select>
+              <textarea placeholder="Write response..."></textarea>
+              <button onclick="saveResponse(this)">Save</button>
+            </td>
+          </tr>
+
+          <tr data-category="facilities">
+            <td>002</td>
+            <td>Facilities</td>
+            <td>Broken chairs in classroom</td>
+            <td><span class="badge bg-info">In Progress</span></td>
+            <td>
+              <select>
+                <option>Pending</option>
+                <option>In Progress</option>
+                <option>Resolved</option>
+                <option>Invalid</option>
+              </select>
+              <textarea placeholder="Write response..."></textarea>
+              <button onclick="saveResponse(this)">Save</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="settings" class="section">
+      <h2>Settings</h2>
+      <label><input type="checkbox" id="notifToggle" checked> Enable Notifications</label><br>
+      <label><input type="checkbox" id="darkModeToggle"> Dark Mode</label><br>
+      <button onclick="resetSettings()">Reset Settings</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
